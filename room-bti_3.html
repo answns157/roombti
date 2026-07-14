@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOM BTI | 나의 기숙사 성격 유형</title>
+<meta name="description" content="9가지 질문으로 알아보는 나의 기숙사 룸메이트 성격 유형, ROOM BTI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --ink:#14161F;
+    --ink-2:#1B1E2C;
+    --ink-3:#252A3C;
+    --ink-line:#333952;
+    --paper:#FBF8F2;
+    --paper-dim:#EFE9DC;
+    --lamp:#FFB343;
+    --lamp-dim:#C98A2E;
+    --text-soft:#A9ADC1;
+    --text-faint:#6B7089;
+    --text-dark:#221E17;
+    --text-dark-soft:#6B6255;
+    --grp-e:#5B8DEF;
+    --grp-m:#3FB68B;
+    --grp-l:#9B7BEF;
+    --grp-o:#F2784B;
+    --font-kr:'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono:'JetBrains Mono', ui-monospace, monospace;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-kr);
+    background:var(--ink);
+    color:var(--paper);
+    min-height:100vh;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  #app{min-height:100vh; display:flex; flex-direction:column;}
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{outline:2px solid var(--lamp); outline-offset:3px;}
+
+  /* ---------- shared layout ---------- */
+  .shell{
+    width:100%;
+    max-width:760px;
+    margin:0 auto;
+    padding:0 24px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  header.site-head{
+    padding:28px 24px 0;
+    display:flex;
+    justify-content:center;
+  }
+  .site-head-inner{
+    width:100%;
+    max-width:760px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.14em;
+    color:var(--text-soft);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo .dot{width:6px;height:6px;border-radius:50%;background:var(--lamp);display:inline-block;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--lamp);
+    font-weight:600;
+  }
+
+  /* ---------- screens ---------- */
+  .screen{display:none; flex:1; flex-direction:column;}
+  .screen.active{display:flex;}
+
+  /* ===== INTRO ===== */
+  #screen-intro{justify-content:center; padding:56px 0 64px; position:relative;}
+  .intro-eyebrow{margin-bottom:18px;}
+  .intro-title{
+    font-size:clamp(34px, 6vw, 54px);
+    font-weight:900;
+    letter-spacing:-0.02em;
+    line-height:1.18;
+    margin-bottom:18px;
+  }
+  .intro-title em{
+    font-style:normal;
+    color:var(--lamp);
+  }
+  .intro-desc{
+    font-size:16px;
+    color:var(--text-soft);
+    max-width:480px;
+    margin-bottom:36px;
+  }
+  .plate{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    background:linear-gradient(160deg, var(--ink-3), var(--ink-2));
+    border:1px solid var(--ink-line);
+    border-radius:12px;
+    padding:16px 22px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 30px rgba(0,0,0,0.35);
+    margin-bottom:40px;
+    width:fit-content;
+  }
+  .plate-screw{width:6px;height:6px;border-radius:50%;background:#454b66; box-shadow:inset 0 1px 1px rgba(0,0,0,0.5);}
+  .plate-code{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:0.12em;
+    color:var(--paper);
+    min-width:150px;
+  }
+  .plate-code .accent{color:var(--lamp);}
+  .plate-sub{font-size:12px; color:var(--text-faint); font-family:var(--font-mono); letter-spacing:0.05em;}
+  .cta-row{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--lamp);
+    color:#241705;
+    border:none;
+    padding:16px 30px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:-0.01em;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 8px 24px rgba(255,179,67,0.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(255,179,67,0.35);}
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--ink-line);
+    color:var(--text-soft);
+    padding:15px 26px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:14px;
+  }
+  .btn-ghost:hover{border-color:var(--lamp); color:var(--lamp);}
+  .meta-row{
+    margin-top:44px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-faint);
+  }
+  .meta-row b{color:var(--text-soft); font-weight:600;}
+
+  /* group legend chips on intro */
+  .legend{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;}
+  .legend-chip{
+    display:flex; align-items:center; gap:7px;
+    font-size:12px; color:var(--text-soft);
+    background:var(--ink-2); border:1px solid var(--ink-line);
+    padding:7px 12px; border-radius:100px;
+  }
+  .legend-dot{width:8px;height:8px;border-radius:50%;}
+
+  /* ===== QUIZ ===== */
+  #screen-quiz{padding:40px 0 60px; justify-content:flex-start;}
+  .progress-wrap{margin-bottom:44px;}
+  .progress-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:10px;
+    font-family:var(--font-mono);
+  }
+  .progress-count{font-size:13px; color:var(--text-soft); letter-spacing:0.05em;}
+  .progress-count b{color:var(--lamp);}
+  .progress-track{
+    height:6px; background:var(--ink-2); border-radius:100px; overflow:hidden;
+    border:1px solid var(--ink-line);
+  }
+  .progress-fill{
+    height:100%; background:linear-gradient(90deg, var(--lamp-dim), var(--lamp));
+    border-radius:100px; width:0%;
+    transition:width .35s ease;
+  }
+  .q-text{
+    font-size:clamp(22px,4vw,30px);
+    font-weight:800;
+    letter-spacing:-0.01em;
+    line-height:1.4;
+    margin-bottom:28px;
+  }
+  .options{display:flex; flex-direction:column; gap:12px; margin-bottom:28px;}
+  .option-card{
+    text-align:left;
+    background:var(--ink-2);
+    border:1px solid var(--ink-line);
+    border-radius:14px;
+    padding:18px 20px;
+    color:var(--paper);
+    font-size:15px;
+    line-height:1.55;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .option-card:hover{border-color:var(--lamp-dim); background:var(--ink-3);}
+  .option-card.selected{border-color:var(--lamp); background:rgba(255,179,67,0.08); transform:translateX(2px);}
+  .option-num{
+    font-family:var(--font-mono); font-size:12px; color:var(--text-faint);
+    width:22px; height:22px; border-radius:50%; border:1px solid var(--ink-line);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .option-card.selected .option-num{border-color:var(--lamp); color:var(--lamp);}
+  .quiz-nav{display:flex; justify-content:space-between; align-items:center;}
+  .link-btn{background:none; border:none; color:var(--text-faint); font-size:13px; font-family:var(--font-mono);}
+  .link-btn:hover{color:var(--text-soft);}
+
+  /* ===== LOADING ===== */
+  #screen-loading{justify-content:center; align-items:center; text-align:center; padding:80px 0;}
+  .carve-line{
+    font-family:var(--font-mono); color:var(--text-soft); font-size:14px; letter-spacing:0.08em;
+    margin-top:22px;
+  }
+  .spinner{
+    width:46px;height:46px;border-radius:50%;
+    border:2px solid var(--ink-line); border-top-color:var(--lamp);
+    animation:spin 0.9s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ===== RESULT ===== */
+  #screen-result{padding:40px 0 80px;}
+  .result-plate{
+    background:linear-gradient(165deg, var(--ink-3), var(--ink-2));
+    border:1px solid var(--ink-line);
+    border-radius:20px;
+    padding:36px 30px;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:28px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  }
+  .result-plate::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:5px;
+    background:var(--grp-color, var(--lamp));
+  }
+  .result-group-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em;
+    color:var(--grp-color, var(--lamp));
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--ink-line);
+    padding:6px 12px; border-radius:100px;
+    margin-bottom:18px;
+  }
+  .result-group-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--grp-color, var(--lamp));}
+  .result-code{
+    font-family:var(--font-mono); font-weight:700; font-size:15px; letter-spacing:0.22em;
+    color:var(--text-soft); margin-bottom:6px;
+  }
+  .result-code .accent{color:var(--lamp);}
+  .result-name{
+    font-size:clamp(32px,7vw,46px); font-weight:900; letter-spacing:-0.02em; line-height:1.15;
+    margin-bottom:10px;
+  }
+  .result-tagline{color:var(--text-soft); font-size:15px; max-width:480px;}
+
+  .paper-card{
+    background:var(--paper);
+    color:var(--text-dark);
+    border-radius:20px;
+    padding:30px 28px;
+    margin-bottom:20px;
+  }
+  .paper-card h3{
+    font-size:13px; font-family:var(--font-mono); letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--lamp-dim); margin-bottom:14px; font-weight:700;
+  }
+  .paper-card p{font-size:15.5px; color:var(--text-dark); line-height:1.75; margin-bottom:12px;}
+  .paper-card p:last-child{margin-bottom:0;}
+  .paper-card p.tip{
+    color:var(--text-dark-soft); font-size:14.5px;
+    border-left:3px solid var(--paper-dim); padding-left:14px;
+  }
+  .strength-list{list-style:none; display:flex; flex-direction:column; gap:10px;}
+  .strength-list li{
+    display:flex; align-items:flex-start; gap:10px; font-size:15px; color:var(--text-dark);
+  }
+  .strength-list li::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--lamp); margin-top:8px; flex-shrink:0;
+  }
+
+  /* ratio bars */
+  .ratio-card{background:var(--ink-2); border:1px solid var(--ink-line); border-radius:20px; padding:30px 28px; margin-bottom:20px;}
+  .ratio-card h3{
+    font-size:13px; font-family:var(--font-mono); letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--lamp); margin-bottom:20px; font-weight:700;
+  }
+  .ratio-block{margin-bottom:22px;}
+  .ratio-block:last-child{margin-bottom:0;}
+  .ratio-label-row{display:flex; justify-content:space-between; font-size:13px; color:var(--text-soft); margin-bottom:8px; font-family:var(--font-mono);}
+  .ratio-label-row b{color:var(--paper); font-weight:700;}
+  .ratio-track{
+    display:flex; height:14px; border-radius:8px; overflow:hidden; background:var(--ink-3); border:1px solid var(--ink-line);
+  }
+  .ratio-seg{height:100%; transition:width .6s ease;}
+  .sleep-bars{display:flex; flex-direction:column; gap:10px;}
+  .sleep-bar-row{display:flex; align-items:center; gap:12px;}
+  .sleep-bar-letter{
+    font-family:var(--font-mono); font-weight:700; font-size:13px; width:16px; text-align:center; color:var(--text-soft);
+  }
+  .sleep-bar-track{flex:1; height:10px; background:var(--ink-3); border-radius:6px; overflow:hidden; border:1px solid var(--ink-line);}
+  .sleep-bar-fill{height:100%; border-radius:6px; transition:width .6s ease;}
+  .sleep-bar-pct{font-family:var(--font-mono); font-size:12px; color:var(--text-faint); width:38px; text-align:right;}
+  .sleep-bar-row.win .sleep-bar-letter{color:var(--paper);}
+
+  .bonus-card{
+    background:var(--ink-2); border:1px dashed var(--ink-line); border-radius:20px;
+    padding:22px 26px; margin-bottom:28px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .bonus-tag{
+    font-family:var(--font-mono); font-weight:700; font-size:14px; color:var(--ink);
+    background:var(--lamp); padding:6px 12px; border-radius:8px; flex-shrink:0;
+  }
+  .bonus-text{font-size:14px; color:var(--text-soft);}
+  .bonus-text b{color:var(--paper);}
+
+  .result-actions{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:8px;}
+
+  footer.site-foot{
+    text-align:center; padding:30px 24px 40px; color:var(--text-faint); font-size:12px;
+  }
+
+  @media (max-width:640px){
+    .shell{padding:0 18px;}
+    .site-head{padding:22px 18px 0;}
+    .result-plate, .paper-card, .ratio-card{padding:24px 20px;}
+    .plate{padding:14px 16px;}
+    .plate-code{font-size:18px; min-width:0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* =========================================================
+     ADDED: sticky header + tabs
+     ========================================================= */
+  .site-head{
+    position:sticky; top:0; z-index:40;
+    background:rgba(20,22,31,0.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+    padding-bottom:16px;
+  }
+  .tab-nav{
+    display:flex; gap:4px;
+    background:var(--ink-2);
+    border:1px solid var(--ink-line);
+    border-radius:100px;
+    padding:4px;
+  }
+  .tab-btn{
+    background:transparent; border:none; color:var(--text-faint);
+    font-size:13px; font-weight:700; letter-spacing:-0.01em;
+    padding:9px 16px; border-radius:100px;
+    display:flex; align-items:center; gap:7px;
+    transition:background .18s ease, color .18s ease;
+  }
+  .tab-btn:hover{color:var(--text-soft);}
+  .tab-btn.tab-active{background:var(--lamp); color:#241705;}
+  .tab-btn.tab-active .tab-count{background:rgba(36,23,5,0.18); color:#241705;}
+  .tab-count{
+    font-family:var(--font-mono); font-size:10.5px; font-weight:700;
+    background:var(--ink-3); color:var(--text-soft);
+    padding:2px 6px; border-radius:100px;
+  }
+
+  /* intro ambient glow (signature plate motif reinforced) */
+  #screen-intro{position:relative;}
+  #screen-intro::before{
+    content:"";
+    position:absolute; top:-40px; left:50%; width:640px; height:420px;
+    transform:translateX(-50%);
+    background:radial-gradient(closest-side, rgba(255,179,67,0.16), transparent 72%);
+    pointer-events:none; z-index:-1;
+  }
+
+  /* gentle fade-up entrance */
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .fade-up{animation:fadeUp .5s ease both;}
+  .fade-up.d1{animation-delay:.05s;}
+  .fade-up.d2{animation-delay:.1s;}
+  .fade-up.d3{animation-delay:.16s;}
+
+  /* wider shell for gallery grid */
+  .shell.wide{max-width:1080px;}
+
+  /* =========================================================
+     ADDED: gallery
+     ========================================================= */
+  .gallery-intro{padding:36px 0 8px; max-width:560px;}
+  .gallery-title{
+    font-size:clamp(26px,5vw,36px); font-weight:900; letter-spacing:-0.02em;
+    margin:10px 0 12px;
+  }
+  .gallery-desc{color:var(--text-soft); font-size:15px;}
+
+  .group-section{margin-top:34px;}
+  .group-head{
+    display:flex; align-items:center; gap:14px;
+    background:var(--ink-2);
+    border:1px solid var(--ink-line);
+    border-radius:16px;
+    padding:18px 20px;
+    margin-bottom:16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .group-head::before{
+    content:""; position:absolute; top:0; left:0; bottom:0; width:4px;
+    background:var(--gcolor, var(--lamp));
+  }
+  .group-mono{
+    font-family:var(--font-mono); font-weight:700; font-size:16px;
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    background:var(--gcolor, var(--lamp)); color:#12131c;
+  }
+  .group-head-text{min-width:0;}
+  .group-head-name{font-size:17px; font-weight:800; margin-bottom:3px;}
+  .group-head-desc{font-size:13.5px; color:var(--text-soft); line-height:1.55;}
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:12px;
+  }
+  .gtype-card{
+    text-align:left;
+    background:var(--ink-2);
+    border:1px solid var(--ink-line);
+    border-radius:14px;
+    padding:16px 18px;
+    color:var(--paper);
+    width:100%;
+    position:relative;
+    overflow:hidden;
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .gtype-card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--gcolor, var(--lamp));
+  }
+  .gtype-card:hover{border-color:var(--lamp-dim); transform:translateY(-3px); box-shadow:0 10px 22px rgba(0,0,0,0.3);}
+  .gtype-card.open{border-color:var(--lamp); background:var(--ink-3);}
+  .gtype-code{
+    font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.12em;
+    color:var(--text-faint); margin-bottom:6px;
+  }
+  .gtype-name{font-size:16.5px; font-weight:800; margin-bottom:8px; letter-spacing:-0.01em;}
+  .gtype-preview{
+    font-size:13px; color:var(--text-soft); line-height:1.55;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .gtype-card.open .gtype-preview{-webkit-line-clamp:unset; overflow:visible;}
+  .gtype-more{
+    font-family:var(--font-mono); font-size:10.5px; color:var(--lamp);
+    margin-top:10px; letter-spacing:0.05em;
+  }
+  .gtype-detail{
+    max-height:0; overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  .gtype-card.open .gtype-detail{max-height:600px; margin-top:12px;}
+  .gtype-detail-inner{border-top:1px solid var(--ink-line); padding-top:12px;}
+  .gtype-strengths{list-style:none; display:flex; flex-direction:column; gap:6px; margin:10px 0;}
+  .gtype-strengths li{font-size:12.5px; color:var(--text-soft); display:flex; gap:8px;}
+  .gtype-strengths li::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--gcolor, var(--lamp)); margin-top:6px; flex-shrink:0;}
+  .gtype-goodwith, .gtype-tip{font-size:12.5px; color:var(--text-soft); line-height:1.6; margin-top:8px;}
+  .gtype-goodwith b, .gtype-tip b{color:var(--paper); font-weight:700;}
+
+  @media (max-width:640px){
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .tab-btn{padding:8px 12px; font-size:12px;}
+  }
+  @media (max-width:420px){
+    .gallery-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="site-head">
+    <div class="site-head-inner">
+      <div class="logo"><span class="dot"></span>ROOM BTI</div>
+      <nav class="tab-nav" role="tablist" aria-label="화면 전환">
+        <button class="tab-btn" id="tab-test" role="tab" aria-selected="true">테스트</button>
+        <button class="tab-btn" id="tab-gallery" role="tab" aria-selected="false">전체 유형<span class="tab-count">32</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+
+    <!-- ================= INTRO ================= -->
+    <section class="screen active" id="screen-intro">
+      <div class="eyebrow intro-eyebrow fade-up">기숙사 성격 유형 검사</div>
+      <h1 class="intro-title fade-up d1">당신의 방은<br><em>어떤 리듬</em>으로<br>움직이나요?</h1>
+      <p class="intro-desc fade-up d2">잠드는 시간, 눈뜨는 시간, 방 안의 소음과 온도, 그리고 샤워 타이밍까지. 9개의 질문으로 나의 룸메이트 성격 유형, ROOM BTI를 찾아보세요.</p>
+
+      <div class="plate fade-up d3">
+        <span class="plate-screw"></span>
+        <div>
+          <div class="plate-code" id="plate-rotator">E W T C <span class="accent">- A</span></div>
+          <div class="plate-sub" id="plate-name-rotator">루틴리더</div>
+        </div>
+        <span class="plate-screw"></span>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-primary" id="btn-start">테스트 시작하기</button>
+        <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-faint);">약 2분 소요 · 9문항</span>
+      </div>
+
+      <div class="legend">
+        <span class="legend-chip"><span class="legend-dot" style="background:var(--grp-e)"></span>루틴형</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:var(--grp-m)"></span>밸런스형</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:var(--grp-l)"></span>나이트형</span>
+        <span class="legend-chip"><span class="legend-dot" style="background:var(--grp-o)"></span>올빼미형</span>
+      </div>
+
+      <div class="meta-row">
+        <span><b>32</b>가지 핵심 유형</span>
+        <span><b>4</b>개의 그룹</span>
+        <span>보너스 특성 <b>-A / -Y</b></span>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="screen" id="screen-quiz">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span class="progress-count">QUESTION <b id="q-current">1</b> / <span id="q-total">9</span></span>
+          <span class="progress-count" id="q-axis-label"></span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="options" id="q-options"></div>
+      <div class="quiz-nav">
+        <button class="link-btn" id="btn-back">← 이전 질문</button>
+        <button class="link-btn" id="btn-restart-mini">처음으로</button>
+      </div>
+    </section>
+
+    <!-- ================= LOADING ================= -->
+    <section class="screen" id="screen-loading">
+      <div class="spinner"></div>
+      <div class="carve-line" id="carve-text">명패에 새기는 중...</div>
+    </section>
+
+    <!-- ================= RESULT ================= -->
+    <section class="screen" id="screen-result">
+      <div class="result-plate" id="result-plate">
+        <div class="result-group-badge"><span class="dot"></span><span id="result-group-name"></span></div>
+        <div class="result-code" id="result-code"></div>
+        <div class="result-name" id="result-name"></div>
+        <p class="result-tagline" id="result-tagline"></p>
+      </div>
+
+      <div class="paper-card">
+        <h3>수면 그룹 · <span id="result-group-name-2"></span></h3>
+        <p id="result-group-desc"></p>
+      </div>
+
+      <div class="paper-card">
+        <h3>룸메이트 성향</h3>
+        <p id="result-role-desc"></p>
+        <p class="tip" id="result-role-tip"></p>
+      </div>
+
+      <div class="paper-card">
+        <h3>강점</h3>
+        <ul class="strength-list" id="result-strengths"></ul>
+      </div>
+
+      <div class="paper-card">
+        <h3>잘 맞는 룸메이트</h3>
+        <p id="result-goodwith" style="margin-bottom:0;"></p>
+      </div>
+
+      <div class="ratio-card">
+        <h3>나의 리듬 비율</h3>
+
+        <div class="ratio-block">
+          <div class="ratio-label-row"><span>수면 시간대</span></div>
+          <div class="sleep-bars" id="sleep-bars"></div>
+        </div>
+
+        <div class="ratio-block">
+          <div class="ratio-label-row"><span>기상 시간</span><b id="wake-lead"></b></div>
+          <div class="ratio-track" id="wake-track"></div>
+        </div>
+
+        <div class="ratio-block">
+          <div class="ratio-label-row"><span>소음 · 대화</span><b id="noise-lead"></b></div>
+          <div class="ratio-track" id="noise-track"></div>
+        </div>
+
+        <div class="ratio-block">
+          <div class="ratio-label-row"><span>희망 온도</span><b id="temp-lead"></b></div>
+          <div class="ratio-track" id="temp-track"></div>
+        </div>
+      </div>
+
+      <div class="bonus-card">
+        <span class="bonus-tag" id="bonus-tag"></span>
+        <span class="bonus-text" id="bonus-text"></span>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-restart">다시 테스트하기</button>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY (전체 유형) ================= -->
+    <section class="screen" id="screen-gallery">
+      <div class="gallery-intro">
+        <div class="eyebrow">ALL TYPES</div>
+        <h2 class="gallery-title">32가지 ROOM BTI 유형</h2>
+        <p class="gallery-desc">네 개의 수면 그룹과 여덟 가지 생활 성향이 만나 완성되는 전체 유형입니다. 카드를 누르면 자세한 설명이 펼쳐집니다.</p>
+      </div>
+      <div id="gallery-groups"></div>
+    </section>
+
+  </div>
+
+  <footer class="site-foot">ROOM BTI는 재미와 자기 이해를 돕기 위한 참고용 성격 유형 검사입니다.</footer>
+</div>
+
+<script>
+/* =========================================================
+   ROOM BTI — DATA
+   ========================================================= */
+
+const QUESTIONS = [
+  { id:1, axis:'sleep', weight:1, axisLabel:'수면 시간대',
+    text:'밤이 되면 나는…',
+    options:[
+      {label:'졸려서 빨리 침대에 눕는다.', value:'E'},
+      {label:'적당히 쉬다가 자정쯤 잔다.', value:'M'},
+      {label:'할 일을 하다 보면 새벽이 된다.', value:'L'},
+      {label:'밤이 가장 집중이 잘 되는 시간이다.', value:'O'}
+    ]},
+  { id:2, axis:'sleep', weight:2, axisLabel:'수면 시간대',
+    text:"하루 중 에너지가 가장 떨어지고 '아, 이제 쉬어야겠다'라고 느끼는 타이밍은?",
+    options:[
+      {label:'밤 10시만 넘어가면 이미 체력이 바닥나서 눈이 감긴다.', value:'E'},
+      {label:'밤 12시쯤 되면 자연스럽게 하루를 마무리하고 싶어진다.', value:'M'},
+      {label:'다들 잘 준비를 하는 밤 11시 이후부터 오히려 텐션이 올라간다.', value:'L'},
+      {label:'모두가 잠든 고요한 새벽이야말로 머리가 가장 맑게 깨어나는 시간이다.', value:'O'}
+    ]},
+  { id:3, axis:'wake', weight:2, axisLabel:'기상 시간',
+    text:'아침에 나는…',
+    options:[
+      {label:'기상송 전에 스스로 일어나는 편이다.', value:'W'},
+      {label:'기상송이 끝나야 일어난다.', value:'S'}
+    ]},
+  { id:4, axis:'wake', weight:1, axisLabel:'기상 시간',
+    text:'휴일에도 나는…',
+    options:[
+      {label:'평소와 비슷한 시간에 일어난다.', value:'W'},
+      {label:'최대한 늦잠을 잔다.', value:'S'}
+    ]},
+  { id:5, axis:'noise', weight:2, axisLabel:'소음 · 대화',
+    text:'내가 생각하는 기숙사라는 공간의 가장 중요한 역할은?',
+    options:[
+      {label:'외로움을 덜어주고 룸메와 친해질 수 있는 즐거운 소셜 공간', value:'T'},
+      {label:'밖에서 쓴 에너지를 충전하는, 온전히 나만의 휴식 공간', value:'Q'}
+    ]},
+  { id:6, axis:'noise', weight:1, axisLabel:'소음 · 대화',
+    text:'룸메이트가 방에서 친구와 20분 정도 대화를 하고 있다면?',
+    options:[
+      {label:'나도 같이 이야기하거나 크게 신경 쓰지 않는다.', value:'T'},
+      {label:'공부·휴식을 방해받는 느낌이라 불편하다.', value:'Q'}
+    ]},
+  { id:7, axis:'temp', weight:2, axisLabel:'희망 온도',
+    text:'여름철 방 온도로 가장 편한 것은?',
+    options:[
+      {label:'23~24℃ 정도로 시원해야 한다.', value:'C'},
+      {label:'25℃ 이상이 적당하다.', value:'H'}
+    ]},
+  { id:8, axis:'temp', weight:1, axisLabel:'희망 온도',
+    text:'에어컨을 오래 틀면 나는…',
+    options:[
+      {label:'오히려 좋다.', value:'C'},
+      {label:'금방 춥다고 느낀다.', value:'H'}
+    ]},
+  { id:9, axis:'shower', weight:1, axisLabel:'샤워 시간대',
+    text:'평소 가장 자주 샤워하는 시간은?',
+    options:[
+      {label:'아침', value:'A'},
+      {label:'저녁 또는 자기 전', value:'Y'}
+    ]}
+];
+
+const GROUPS = {
+  E:{ key:'E', name:'루틴형', color:'--grp-e', prefix:'루틴',
+      desc:'루틴형은 취침 시간대가 이른 편(E)인 유형입니다. 하루의 마무리를 미루지 않고 정해진 리듬 속에서 컨디션을 관리하는 것을 중요하게 여기며, 다음 날의 계획을 지키기 위해 오늘의 피로를 오늘 안에 해소하려는 성향이 있습니다. 이들에게 방은 하루를 잘 마무리하기 위한 준비의 공간이며, 그 준비가 흐트러지는 것을 가장 신경 쓰는 편입니다.' },
+  M:{ key:'M', name:'밸런스형', color:'--grp-m', prefix:'자정',
+      desc:'밸런스형은 무난하게 자정 무렵 하루를 마무리하는 유형(M)입니다. 극단적으로 이르거나 늦은 취침보다는, 그날그날의 컨디션과 상황에 맞춰 유연하게 잠자리에 드는 것을 선호합니다. 어느 한쪽으로 치우치지 않는 균형 감각 덕분에 다양한 생활 패턴의 룸메이트와도 비교적 무난하게 맞춰 나가는 편입니다.' },
+  L:{ key:'L', name:'나이트형', color:'--grp-l', prefix:'심야',
+      desc:'나이트형은 늦은 밤 시간대(L)에 오히려 몰입도가 올라가는 유형입니다. 주변이 잠잠해지는 밤이 되어야 비로소 하루 중 가장 집중력 있는 시간을 맞이하며, 해야 할 일을 그 시간에 몰아서 처리하는 경우가 많습니다. 다만 이 몰입의 시간이 룸메이트의 취침 시간과 겹칠 수 있다는 점은 스스로도 신경 쓰는 부분입니다.' },
+  O:{ key:'O', name:'올빼미형', color:'--grp-o', prefix:'새벽',
+      desc:'올빼미형은 새벽 시간(O)이 가장 또렷한 유형입니다. 일반적인 생활 패턴보다는 자기만의 시간표를 따르는 것을 편하게 여기며, 모두가 잠든 고요한 새벽을 온전히 자신만을 위한 시간으로 씁니다. 독립적이고 자기주도적인 성향이 강해, 정해진 틀에 맞추기보다는 스스로 만든 리듬을 지켜 나가는 편입니다.' }
+};
+
+// key = wake + noise + temp
+const ROLES = {
+  WTC:{ suffix:'리더',
+    desc:'아침이 되면 가장 먼저 눈을 뜨고 방의 분위기를 이끄는 편입니다. 대화와 활기를 즐겨 룸메이트에게 먼저 말을 걸고 하루 일정을 자연스럽게 공유하며, 시원한 온도 속에서 머리가 맑아지는 것을 느낍니다.',
+    strengths:['부지런하고 계획적인 아침 루틴','먼저 다가가 분위기를 풀어주는 사교성','시원한 환경에서 발휘되는 높은 집중력'],
+    goodWith:'말이 잘 통하고 아침형 리듬을 이해해 주는 룸메이트와 특히 잘 맞습니다.',
+    tip:'아직 잠이 덜 깬 룸메이트에게는 이른 아침의 활기가 부담스러울 수 있으니, 상대의 컨디션을 살피는 여유가 있으면 더 좋은 룸메이트가 될 수 있습니다.' },
+  WTH:{ suffix:'살림꾼',
+    desc:'일찍 일어나 방을 정돈하고 대화를 즐기며 하루를 시작하는 편입니다. 따뜻한 온도에서 편안함을 느끼고, 그 아늑한 분위기 속에서 룸메이트와 소소한 이야기를 나누는 것을 좋아합니다.',
+    strengths:['따뜻하고 다정한 아침 분위기 메이커','세심하게 방을 챙기는 배려심','온기 있는 대화로 유대감을 쌓는 능력'],
+    goodWith:'따뜻한 온도를 선호하고 대화를 즐기는 룸메이트와 궁합이 좋습니다.',
+    tip:'따뜻한 온도를 힘들어하는 룸메이트가 있다면, 온도만큼은 미리 타협점을 찾아 두는 것이 좋습니다.' },
+  WQC:{ suffix:'관찰자',
+    desc:'이른 아침, 조용히 하루를 준비하며 자신만의 페이스를 지키는 편입니다. 불필요한 대화보다는 정돈된 정적을 선호하고, 시원한 공기 속에서 집중력이 극대화됩니다.',
+    strengths:['말없이도 흐트러지지 않는 아침 루틴','군더더기 없는 효율적인 생활 방식','시원한 환경에서 발휘되는 냉철한 판단력'],
+    goodWith:'아침의 조용한 분위기를 함께 지켜 주는 룸메이트와 잘 맞습니다.',
+    tip:'정적을 지키려는 태도가 무뚝뚝함으로 오해받을 수 있으니, 가끔은 짧은 인사나 눈맞춤으로 온기를 더해 보는 것도 좋습니다.' },
+  WQH:{ suffix:'수호자',
+    desc:'일찍 일어나지만 소란스럽지 않게, 조용히 방의 온기를 지키는 편입니다. 대화보다는 편안한 정적을 선호하면서도, 따뜻한 온도 속에서 안정감을 느낍니다.',
+    strengths:['차분하고 흔들림 없는 아침 루틴','따뜻한 분위기를 은은하게 유지하는 능력','말보다 행동으로 배려를 표현하는 성향'],
+    goodWith:'조용하지만 다정한 온기를 함께 나누고 싶은 룸메이트와 잘 맞습니다.',
+    tip:'속마음을 잘 드러내지 않는 편이라, 가끔은 먼저 말을 건네야 룸메이트가 서운함을 느끼지 않습니다.' },
+  STC:{ suffix:'분위기메이커',
+    desc:'아침잠이 많은 편이지만, 일단 깨어나면 활기찬 에너지로 방 분위기를 밝히는 편입니다. 대화를 즐기고, 시원한 온도에서 컨디션이 살아나는 것을 느낍니다.',
+    strengths:['늦게 시작해도 금세 분위기를 끌어올리는 에너지','편하게 말을 트는 친화력','시원한 환경에서 되찾는 활력'],
+    goodWith:'늦은 기상을 이해해 주고 함께 수다 떨 수 있는 룸메이트와 잘 맞습니다.',
+    tip:'늦게 일어나는 만큼 준비 시간이 급해질 수 있으니, 알람을 여러 개 맞춰 두는 습관이 도움이 됩니다.' },
+  STH:{ suffix:'이야기꾼',
+    desc:'느긋하게 일어나 여유로운 하루를 시작하는 편이며, 따뜻한 온도 속에서 편안하게 대화를 나누는 것을 좋아합니다. 서두르지 않는 리듬 속에서도 이야기 나누는 시간을 소중히 여깁니다.',
+    strengths:['여유로움 속에서 나오는 편안한 대화 능력','따뜻한 분위기를 만드는 친근함','느긋함 속에서도 놓치지 않는 세심한 배려'],
+    goodWith:'느긋한 아침과 따뜻한 온도, 편안한 대화를 함께 즐길 룸메이트와 잘 맞습니다.',
+    tip:'여유로운 템포가 때로는 게으름으로 비칠 수 있으니, 공동 약속 시간만큼은 조금 여유 있게 챙겨 두는 것이 좋습니다.' },
+  SQC:{ suffix:'몽상가',
+    desc:'늦게 일어나는 편이며, 말수는 적지만 자신만의 생각과 시간에 몰입하는 편입니다. 시원한 온도 속에서 머리가 맑아지고, 조용한 환경에서 안정감을 느낍니다.',
+    strengths:['독립적이고 자기주도적인 생활 방식','조용한 몰입 속에서 나오는 깊은 사고력','시원한 환경에서 발휘되는 차분한 집중력'],
+    goodWith:'서로의 공간과 조용한 시간을 존중해 주는 룸메이트와 잘 맞습니다.',
+    tip:'혼자만의 시간이 길어지다 보면 룸메이트가 거리감을 느낄 수 있으니, 가끔 먼저 안부를 묻는 것만으로도 관계에 큰 도움이 됩니다.' },
+  SQH:{ suffix:'힐러',
+    desc:'느긋하게 하루를 시작하며, 조용하고 따뜻한 분위기 속에서 편안함을 느끼는 편입니다. 말을 많이 하기보다는 온기 있는 정적 속에서 서로를 배려하는 것을 좋아합니다.',
+    strengths:['느긋함 속에서 전해지는 편안한 안정감','따뜻하고 다정한 배려심','조용히 곁을 지키는 은은한 존재감'],
+    goodWith:'조용하고 따뜻한 분위기를 함께 만들어갈 룸메이트와 잘 맞습니다.',
+    tip:'표현이 적은 편이라 서운한 점이 있어도 참고 넘어가기 쉬우니, 필요할 땐 편하게 말로 표현하는 연습이 도움이 됩니다.' }
+};
+
+const SHOWER = {
+  A:{ name:'아침형', desc:'하루를 씻어내며 시작하는 것을 선호합니다. 상쾌한 몸 상태로 하루를 여는 것을 중요하게 여기며, 아침 시간이 조금 더 분주할 수 있습니다.' },
+  Y:{ name:'저녁형', desc:'하루의 피로와 먼지를 씻어내며 마무리하는 것을 선호합니다. 깨끗한 몸으로 잠자리에 드는 것을 중요하게 여기며, 저녁 시간대에 욕실 사용이 몰릴 수 있습니다.' }
+};
+
+const AXIS_LABELS = { sleep:'수면 시간대', wake:'기상 시간', noise:'소음 · 대화', temp:'희망 온도', shower:'샤워 시간대' };
+
+const ALL_TYPE_KEYS = (()=>{
+  const sleeps=['E','M','L','O'], wakes=['W','S'], noises=['T','Q'], temps=['C','H'];
+  const list=[];
+  sleeps.forEach(s=>wakes.forEach(w=>noises.forEach(n=>temps.forEach(t=>{
+    list.push(s+w+n+t);
+  }))));
+  return list;
+})();
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let state = { qIndex:0, answers:{}, activeTestScreen:'intro' };
+
+const els = {
+  screens: {
+    intro: document.getElementById('screen-intro'),
+    quiz: document.getElementById('screen-quiz'),
+    loading: document.getElementById('screen-loading'),
+    result: document.getElementById('screen-result'),
+    gallery: document.getElementById('screen-gallery')
+  }
+};
+const shellEl = document.querySelector('.shell');
+const tabTestBtn = document.getElementById('tab-test');
+const tabGalleryBtn = document.getElementById('tab-gallery');
+
+function showScreen(name){
+  Object.values(els.screens).forEach(s=>s.classList.remove('active'));
+  els.screens[name].classList.add('active');
+
+  if(name === 'gallery'){
+    shellEl.classList.add('wide');
+    tabGalleryBtn.classList.add('tab-active');
+    tabTestBtn.classList.remove('tab-active');
+    tabGalleryBtn.setAttribute('aria-selected','true');
+    tabTestBtn.setAttribute('aria-selected','false');
+  } else {
+    shellEl.classList.remove('wide');
+    tabTestBtn.classList.add('tab-active');
+    tabGalleryBtn.classList.remove('tab-active');
+    tabTestBtn.setAttribute('aria-selected','true');
+    tabGalleryBtn.setAttribute('aria-selected','false');
+    state.activeTestScreen = name;
+  }
+}
+
+tabTestBtn.addEventListener('click', ()=> showScreen(state.activeTestScreen));
+tabGalleryBtn.addEventListener('click', ()=> showScreen('gallery'));
+
+/* =========================================================
+   INTRO — rotating plate preview
+   ========================================================= */
+(function initRotator(){
+  const codeEl = document.getElementById('plate-rotator');
+  const nameEl = document.getElementById('plate-name-rotator');
+  const samples = ['EWTC','MWQH','LSQC','OSTC','MWTH','LWQC','OSQH','ESTC'];
+  let i = 0;
+  function paint(){
+    const key = samples[i % samples.length];
+    const [s,w,n,t] = key.split('');
+    const role = ROLES[w+n+t];
+    const grp = GROUPS[s];
+    codeEl.innerHTML = `${s} ${w} ${n} ${t} <span class="accent">- A</span>`;
+    nameEl.textContent = grp.prefix + role.suffix;
+    i++;
+  }
+  paint();
+  setInterval(paint, 2400);
+})();
+
+/* =========================================================
+   QUIZ FLOW
+   ========================================================= */
+document.getElementById('btn-start').addEventListener('click', ()=>{
+  state = { qIndex:0, answers:{} };
+  showScreen('quiz');
+  renderQuestion();
+});
+document.getElementById('btn-restart-mini').addEventListener('click', goHome);
+document.getElementById('btn-restart').addEventListener('click', goHome);
+document.getElementById('btn-back').addEventListener('click', ()=>{
+  if(state.qIndex > 0){
+    state.qIndex--;
+    renderQuestion();
+  }
+});
+
+function goHome(){
+  state = { qIndex:0, answers:{} };
+  showScreen('intro');
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[state.qIndex];
+  document.getElementById('q-current').textContent = state.qIndex+1;
+  document.getElementById('q-total').textContent = QUESTIONS.length;
+  document.getElementById('q-axis-label').textContent = q.axisLabel;
+  document.getElementById('progress-fill').style.width = ((state.qIndex)/QUESTIONS.length*100)+'%';
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('btn-back').style.visibility = state.qIndex===0 ? 'hidden' : 'visible';
+
+  const optWrap = document.getElementById('q-options');
+  optWrap.innerHTML = '';
+  const prevAnswer = state.answers[q.id];
+
+  q.options.forEach((opt, idx)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option-card' + (prevAnswer && prevAnswer.value===opt.value ? ' selected' : '');
+    btn.innerHTML = `<span class="option-num">${idx+1}</span><span>${opt.label}</span>`;
+    btn.addEventListener('click', ()=>selectOption(q, opt, btn));
+    optWrap.appendChild(btn);
+  });
+}
+
+function selectOption(q, opt, btnEl){
+  document.querySelectorAll('#q-options .option-card').forEach(b=>b.classList.remove('selected'));
+  btnEl.classList.add('selected');
+  state.answers[q.id] = { axis:q.axis, weight:q.weight, value:opt.value };
+
+  setTimeout(()=>{
+    if(state.qIndex < QUESTIONS.length-1){
+      state.qIndex++;
+      renderQuestion();
+    } else {
+      document.getElementById('progress-fill').style.width = '100%';
+      runLoadingThenResult();
+    }
+  }, 320);
+}
+
+function runLoadingThenResult(){
+  showScreen('loading');
+  const lines = ['명패에 새기는 중...', '리듬을 계산하는 중...', '온도를 맞추는 중...'];
+  let i=0;
+  const carve = document.getElementById('carve-text');
+  const iv = setInterval(()=>{ i++; if(i<lines.length) carve.textContent = lines[i]; }, 380);
+  setTimeout(()=>{
+    clearInterval(iv);
+    renderResult();
+    showScreen('result');
+  }, 1150);
+}
+
+/* =========================================================
+   SCORING
+   ========================================================= */
+function computeScores(){
+  const sleep = {E:0,M:0,L:0,O:0};
+  const wake = {W:0,S:0};
+  const noise = {T:0,Q:0};
+  const temp = {C:0,H:0};
+  let shower = null;
+
+  Object.values(state.answers).forEach(a=>{
+    if(a.axis==='sleep') sleep[a.value]+=a.weight;
+    if(a.axis==='wake') wake[a.value]+=a.weight;
+    if(a.axis==='noise') noise[a.value]+=a.weight;
+    if(a.axis==='temp') temp[a.value]+=a.weight;
+    if(a.axis==='shower') shower = a.value;
+  });
+
+  return { sleep, wake, noise, temp, shower };
+}
+
+function topKey(obj){
+  return Object.entries(obj).sort((a,b)=>b[1]-a[1])[0][0];
+}
+
+/* =========================================================
+   RENDER RESULT
+   ========================================================= */
+function renderResult(){
+  const scores = computeScores();
+  const sleepLetter = topKey(scores.sleep);
+  const wakeLetter = topKey(scores.wake);
+  const noiseLetter = topKey(scores.noise);
+  const tempLetter = topKey(scores.temp);
+  const showerLetter = scores.shower || 'A';
+
+  const group = GROUPS[sleepLetter];
+  const roleKey = wakeLetter+noiseLetter+tempLetter;
+  const role = ROLES[roleKey];
+  const shower = SHOWER[showerLetter];
+
+  const fullName = group.prefix + role.suffix;
+  const code = `${sleepLetter}${wakeLetter}${noiseLetter}${tempLetter}`;
+
+  // plate accent color
+  document.getElementById('result-plate').style.setProperty('--grp-color', `var(${group.color})`);
+
+  document.getElementById('result-group-name').textContent = group.name + ' 그룹';
+  document.getElementById('result-group-name-2').textContent = group.name;
+  document.getElementById('result-code').innerHTML = `${sleepLetter} ${wakeLetter} ${noiseLetter} ${tempLetter} <span class="accent">- ${showerLetter}</span>`;
+  document.getElementById('result-name').textContent = fullName;
+  document.getElementById('result-tagline').textContent = `${group.name} 그룹의 ${role.suffix} 유형 — ROOM BTI ${code}-${showerLetter}`;
+
+  document.getElementById('result-group-desc').textContent = group.desc;
+  document.getElementById('result-role-desc').textContent = role.desc;
+  document.getElementById('result-role-tip').textContent = role.tip;
+  document.getElementById('result-goodwith').textContent = role.goodWith;
+
+  const strengthsUl = document.getElementById('result-strengths');
+  strengthsUl.innerHTML = '';
+  role.strengths.forEach(s=>{
+    const li = document.createElement('li');
+    li.textContent = s;
+    strengthsUl.appendChild(li);
+  });
+
+  // ratio bars
+  renderSleepBars(scores.sleep, sleepLetter);
+  renderBinaryBar('wake', scores.wake, {W:'기상송 전에 일어남', S:'기상송 필요'}, wakeLetter);
+  renderBinaryBar('noise', scores.noise, {T:'대화 선호', Q:'정숙 선호'}, noiseLetter);
+  renderBinaryBar('temp', scores.temp, {C:'시원함 선호', H:'따뜻함 선호'}, tempLetter);
+
+  document.getElementById('bonus-tag').textContent = `-${showerLetter} ${shower.name}`;
+  document.getElementById('bonus-text').innerHTML = `<b>샤워 시간대 보너스 특성.</b> ${shower.desc}`;
+}
+
+function renderSleepBars(sleepScores, winner){
+  const order = ['E','M','L','O'];
+  const colors = {E:'var(--grp-e)', M:'var(--grp-m)', L:'var(--grp-l)', O:'var(--grp-o)'};
+  const total = Object.values(sleepScores).reduce((a,b)=>a+b,0) || 1;
+  const wrap = document.getElementById('sleep-bars');
+  wrap.innerHTML = '';
+  order.forEach(letter=>{
+    const pct = Math.round(sleepScores[letter]/total*100);
+    const row = document.createElement('div');
+    row.className = 'sleep-bar-row' + (letter===winner ? ' win' : '');
+    row.innerHTML = `
+      <span class="sleep-bar-letter">${letter}</span>
+      <span class="sleep-bar-track"><span class="sleep-bar-fill" style="width:${pct}%; background:${colors[letter]};"></span></span>
+      <span class="sleep-bar-pct">${pct}%</span>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+function renderBinaryBar(axisKey, scoreObj, labels, winner){
+  const keys = Object.keys(scoreObj);
+  const total = Object.values(scoreObj).reduce((a,b)=>a+b,0) || 1;
+  const pctA = Math.round(scoreObj[keys[0]]/total*100);
+  const pctB = 100 - pctA;
+  const track = document.getElementById(axisKey+'-track');
+  const colorA = 'var(--lamp)';
+  const colorB = 'var(--ink-line)';
+  track.innerHTML = `
+    <span class="ratio-seg" style="width:${pctA}%; background:${colorA};"></span>
+    <span class="ratio-seg" style="width:${pctB}%; background:${colorB};"></span>
+  `;
+  const leadLabel = document.getElementById(axisKey+'-lead');
+  leadLabel.textContent = `${winner} · ${labels[winner]} ${Math.max(pctA,pctB)}%`;
+}
+
+/* =========================================================
+   GALLERY — 전체 32유형 (기존 GROUPS/ROLES 데이터를 그대로 재사용)
+   ========================================================= */
+function renderGallery(){
+  const wrap = document.getElementById('gallery-groups');
+  wrap.innerHTML = '';
+  const sleepOrder = ['E','M','L','O'];
+  const roleOrder = ['WTC','WTH','WQC','WQH','STC','STH','SQC','SQH'];
+
+  sleepOrder.forEach(sleepKey=>{
+    const group = GROUPS[sleepKey];
+
+    const section = document.createElement('div');
+    section.className = 'group-section';
+
+    const head = document.createElement('div');
+    head.className = 'group-head';
+    head.style.setProperty('--gcolor', `var(${group.color})`);
+    head.innerHTML = `
+      <span class="group-mono">${group.key}</span>
+      <div class="group-head-text">
+        <div class="group-head-name">${group.name} 그룹</div>
+        <div class="group-head-desc">${group.desc}</div>
+      </div>
+    `;
+    section.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+
+    roleOrder.forEach(roleKey=>{
+      const role = ROLES[roleKey];
+      const wakeL = roleKey[0], noiseL = roleKey[1], tempL = roleKey[2];
+      const code = `${sleepKey}${wakeL}${noiseL}${tempL}`;
+      const name = group.prefix + role.suffix;
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'gtype-card';
+      card.style.setProperty('--gcolor', `var(${group.color})`);
+      card.setAttribute('aria-expanded','false');
+      card.innerHTML = `
+        <div class="gtype-code">${code.split('').join(' ')}</div>
+        <div class="gtype-name">${name}</div>
+        <div class="gtype-preview">${role.desc}</div>
+        <div class="gtype-more">자세히 보기 ↓</div>
+        <div class="gtype-detail">
+          <div class="gtype-detail-inner">
+            <ul class="gtype-strengths">
+              ${role.strengths.map(s=>`<li>${s}</li>`).join('')}
+            </ul>
+            <div class="gtype-goodwith"><b>잘 맞는 룸메이트.</b> ${role.goodWith}</div>
+            <div class="gtype-tip">${role.tip}</div>
+          </div>
+        </div>
+      `;
+      card.addEventListener('click', ()=>{
+        const isOpen = card.classList.toggle('open');
+        card.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        card.querySelector('.gtype-more').textContent = isOpen ? '접기 ↑' : '자세히 보기 ↓';
+      });
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    wrap.appendChild(section);
+  });
+}
+
+renderGallery();
+showScreen('intro');
+</script>
+</body>
+</html>
